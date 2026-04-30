@@ -1,0 +1,167 @@
+:root {
+  --bg-deep: #0d0518;
+  --bg-mid: #150d28;
+  --bg-card: rgba(255,255,255,0.04);
+  --bg-card-hover: rgba(255,255,255,0.07);
+  --border: rgba(255,255,255,0.08);
+  --border-glow: rgba(212,160,255,0.3);
+  --accent-1: #d4a0ff;
+  --accent-2: #ff9e6e;
+  --accent-3: #7de8d0;
+  --gold: #e8c97a;
+  --text-primary: #f0e8d8;
+  --text-secondary: rgba(240,232,216,0.6);
+  --text-muted: rgba(240,232,216,0.35);
+  --font-display: 'Cormorant Garamond', Georgia, serif;
+  --font-body: 'DM Sans', system-ui, sans-serif;
+  --radius: 16px;
+  --radius-sm: 10px;
+  --shadow: 0 8px 40px rgba(0,0,0,0.5);
+  --shadow-glow: 0 0 40px rgba(212,160,255,0.15);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background: var(--bg-deep);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  line-height: 1.6;
+  min-height: 100vh;
+}
+
+.app-shell { min-height: 100vh; display: flex; flex-direction: column; }
+.main-content { flex: 1; }
+
+/* ─── Buttons ─── */
+.btn {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 12px 28px; border-radius: 50px; border: none;
+  font-family: var(--font-body); font-size: 15px; font-weight: 500;
+  cursor: pointer; transition: all 0.25s ease; text-decoration: none;
+}
+.btn-primary {
+  background: linear-gradient(135deg, #9b5de5, #d4a0ff);
+  color: #fff;
+  box-shadow: 0 4px 20px rgba(155,93,229,0.4);
+}
+.btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(155,93,229,0.5); }
+.btn-primary:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+.btn-secondary {
+  background: var(--bg-card); color: var(--text-primary);
+  border: 1px solid var(--border);
+}
+.btn-secondary:hover { background: var(--bg-card-hover); border-color: var(--border-glow); }
+.btn-gold {
+  background: linear-gradient(135deg, #c9973a, #e8c97a);
+  color: #1a0a00; font-weight: 600;
+  box-shadow: 0 4px 20px rgba(232,201,122,0.3);
+}
+.btn-gold:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(232,201,122,0.4); }
+
+/* ─── Cards ─── */
+.card {
+  background: var(--bg-card); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 24px;
+  backdrop-filter: blur(12px);
+  transition: all 0.3s ease;
+}
+.card:hover { border-color: var(--border-glow); background: var(--bg-card-hover); }
+.card-glow { box-shadow: var(--shadow-glow); border-color: var(--border-glow); }
+
+/* ─── Section headings ─── */
+.section-label {
+  font-size: 11px; letter-spacing: 3px; text-transform: uppercase;
+  color: var(--accent-1); font-weight: 600; margin-bottom: 8px;
+}
+.section-title {
+  font-family: var(--font-display); font-size: clamp(28px, 5vw, 48px);
+  font-weight: 400; line-height: 1.15; color: var(--text-primary);
+}
+.section-title em { color: var(--gold); font-style: italic; }
+
+/* ─── Color swatch ─── */
+.color-swatch {
+  width: 48px; height: 48px; border-radius: 50%;
+  border: 2px solid rgba(255,255,255,0.15);
+  box-shadow: 0 2px 12px rgba(0,0,0,0.4);
+  transition: transform 0.2s;
+  cursor: pointer;
+}
+.color-swatch:hover { transform: scale(1.15); }
+.color-swatch-lg { width: 72px; height: 72px; }
+
+/* ─── Badge ─── */
+.badge {
+  display: inline-flex; align-items: center; gap: 5px;
+  padding: 4px 12px; border-radius: 20px;
+  font-size: 12px; font-weight: 500; letter-spacing: 0.5px;
+}
+.badge-warm { background: rgba(255,158,110,0.15); color: #ff9e6e; border: 1px solid rgba(255,158,110,0.3); }
+.badge-cool { background: rgba(125,171,232,0.15); color: #7dabff; border: 1px solid rgba(125,171,232,0.3); }
+.badge-neutral { background: rgba(125,232,208,0.15); color: #7de8d0; border: 1px solid rgba(125,232,208,0.3); }
+.badge-light { background: rgba(255,240,200,0.1); color: #fff0c8; border: 1px solid rgba(255,240,200,0.2); }
+.badge-medium { background: rgba(200,160,100,0.15); color: #c8a064; border: 1px solid rgba(200,160,100,0.3); }
+.badge-deep { background: rgba(120,80,40,0.2); color: #c89060; border: 1px solid rgba(160,100,50,0.3); }
+
+/* ─── Progress bar ─── */
+.progress-bar-track {
+  width: 100%; height: 8px; background: rgba(255,255,255,0.08);
+  border-radius: 4px; overflow: hidden;
+}
+.progress-bar-fill {
+  height: 100%; border-radius: 4px;
+  background: linear-gradient(90deg, #9b5de5, #d4a0ff);
+  transition: width 1.2s cubic-bezier(0.4,0,0.2,1);
+}
+
+/* ─── Loading spinner ─── */
+@keyframes spin { to { transform: rotate(360deg); } }
+.spinner {
+  width: 40px; height: 40px;
+  border: 3px solid rgba(212,160,255,0.2);
+  border-top-color: var(--accent-1);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+/* ─── Fade in ─── */
+@keyframes fadeUp {
+  from { opacity:0; transform:translateY(20px); }
+  to   { opacity:1; transform:translateY(0); }
+}
+.fade-up { animation: fadeUp 0.6s ease both; }
+.fade-up-1 { animation-delay: 0.1s; }
+.fade-up-2 { animation-delay: 0.2s; }
+.fade-up-3 { animation-delay: 0.3s; }
+.fade-up-4 { animation-delay: 0.4s; }
+.fade-up-5 { animation-delay: 0.5s; }
+
+/* ─── Divider ─── */
+.divider {
+  border: none; border-top: 1px solid var(--border); margin: 32px 0;
+}
+
+/* ─── Grid utilities ─── */
+.grid-2 { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:20px; }
+.grid-3 { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:16px; }
+.grid-4 { display:grid; grid-template-columns:repeat(auto-fit,minmax(160px,1fr)); gap:12px; }
+
+/* ─── Tooltip ─── */
+.tooltip { position: relative; display: inline-block; }
+.tooltip-text {
+  visibility: hidden; background: #2a1040; color: #fff;
+  text-align: center; padding: 6px 12px; border-radius: 8px;
+  font-size: 12px; position: absolute; bottom: 120%; left: 50%;
+  transform: translateX(-50%); white-space: nowrap;
+  opacity: 0; transition: opacity 0.2s; pointer-events: none;
+  border: 1px solid var(--border-glow);
+  box-shadow: 0 4px 16px rgba(0,0,0,0.4);
+}
+.tooltip:hover .tooltip-text { visibility: visible; opacity: 1; }
+
+/* ─── Responsive ─── */
+@media (max-width: 768px) {
+  .grid-2, .grid-3 { grid-template-columns: 1fr; }
+  .grid-4 { grid-template-columns: repeat(2, 1fr); }
+}
